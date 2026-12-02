@@ -336,8 +336,10 @@ fn receive_input_bundles_many<N: Network>(
     let x01 = receive(PartyID::ID1)?;
     let x2 = receive(PartyID::ID2)?;
     Ok(x01
-        .chunks_exact(LOOKUP_INPUT_BITS)
-        .zip(x2.chunks_exact(LOOKUP_INPUT_BITS))
+        .as_chunks::<LOOKUP_INPUT_BITS>()
+        .0
+        .iter()
+        .zip(x2.as_chunks::<LOOKUP_INPUT_BITS>().0.iter())
         .map(|(x01, x2)| [x01, x2].map(|labels| decode_bundle(labels.iter().copied())))
         .collect())
 }

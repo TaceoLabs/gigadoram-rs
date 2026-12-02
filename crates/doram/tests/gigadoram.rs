@@ -1152,7 +1152,9 @@ fn blocks_to_wire(blocks: &[Block]) -> Vec<u64> {
 fn blocks_from_wire(words: &[u64]) -> Vec<Block> {
     assert_eq!(words.len() % 2, 0);
     words
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|chunk| Block::from(chunk[0]) | (Block::from(chunk[1]) << 64))
         .collect()
 }

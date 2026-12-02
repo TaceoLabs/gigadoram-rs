@@ -323,7 +323,9 @@ impl ZeroU8Values {
     fn apply(&mut self, ands: Vec<Share>, round: usize) {
         *self = if round == 0 {
             Self::Two(
-                ands.chunks_exact(2)
+                ands.as_chunks::<2>()
+                    .0
+                    .iter()
                     .map(|chunk| [chunk[0], chunk[1]])
                     .collect(),
             )

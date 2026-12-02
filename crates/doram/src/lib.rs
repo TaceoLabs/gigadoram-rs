@@ -577,8 +577,8 @@ impl<V: DoramValue> GigaDoram<V> {
         new_config.validate();
 
         let (mut xs, mut ys) = self.speed_cache.extract_stored();
-        for level in 0..self.config.num_levels {
-            let Some(table) = self.levels[level].as_ref() else {
+        for level in &self.levels[..self.config.num_levels] {
+            let Some(table) = level.as_ref() else {
                 continue;
             };
             let mut level_xs = Vec::new();

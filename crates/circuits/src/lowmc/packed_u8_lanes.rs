@@ -196,7 +196,7 @@ pub(crate) fn four_russians_into(
     num_lanes: usize,
 ) {
     let mut lanes = [BlockShare::zero_share(); 8];
-    for (byte, wires) in input.chunks_exact(8).enumerate() {
+    for (byte, wires) in input.as_chunks::<8>().0.iter().enumerate() {
         let a = transpose(std::array::from_fn(|i| wires[i].a.0));
         let b = transpose(std::array::from_fn(|i| wires[i].b.0));
         for lane in 0..8 {
@@ -207,7 +207,7 @@ pub(crate) fn four_russians_into(
     for lane in &mut lanes[..num_lanes] {
         mpc_linear_layer(lane, round);
     }
-    for (byte, wires) in output.chunks_exact_mut(8).enumerate() {
+    for (byte, wires) in output.as_chunks_mut::<8>().0.iter_mut().enumerate() {
         let a = transpose(std::array::from_fn(|i| (lanes[i].a.0 >> (byte * 8)) as u8));
         let b = transpose(std::array::from_fn(|i| (lanes[i].b.0 >> (byte * 8)) as u8));
         for i in 0..8 {
