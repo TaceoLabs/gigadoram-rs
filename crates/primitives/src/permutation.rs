@@ -40,8 +40,8 @@ impl LocalPermutation {
 
     pub fn inverse_shuffle<T>(&self, values: &mut [T]) {
         assert_eq!(values.len(), self.n);
-        for i in 1..self.n {
-            values.swap(i, self.fy[i]);
+        for (i, &choice) in self.fy[..self.n].iter().enumerate().skip(1) {
+            values.swap(i, choice);
         }
     }
 

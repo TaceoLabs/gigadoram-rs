@@ -204,7 +204,9 @@ pub fn lookup_from_2shares_many<N: Network>(
         }
     }
     let shares = from_2_shares(values, builder.prev(), builder.next(), net, state)?
-        .chunks_exact(3)
+        .as_chunks::<3>()
+        .0
+        .iter()
         .map(|values| [values[0], values[1], values[2]])
         .collect::<Vec<_>>();
     let looked_up = cht_lookup::compute_many(&shares, dummy_indices, net, state)?;
